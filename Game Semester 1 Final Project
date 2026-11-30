@@ -1,0 +1,162 @@
+package game_final_project_sem_1;
+
+import java.util.*;
+/**
+ *
+ * @author jleonhardt2027
+ */
+public class Game_Final_Project_Sem_1 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        
+        //history trivia game
+        //10 questions
+        //planning
+        /*bank of questions and answers that an arraylist takes 10 from
+        and then prints them out each question with 4 multiple choice answers 
+        then prints out a score at the end. Does not break when a wrong answer 
+        or diffent symbol is typed in. The 4 multiple choice answers are A, B, C, D 
+        and the user will type in one of the letters. If they do not type in one of 
+        the letters, it will ask you to select a letter. It will accept any letter A, B, 
+        C, or D and will reveal the score at the end, not as each question comes in.
+        */
+        System.out.println("Welcome to History Trivia");
+        System.out.println("For each question, please enter the LETTER of the correct answer and press 'enter' to move on to the next question.");
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Question> questionBank = new ArrayList<Question>();
+
+           //questions all here (can add more at any time
+        questionBank.add(new Question("What year did Columbus set sail for the first time?", "1492", "1480", "1502", "1496", "A"));//1
+        questionBank.add(new Question("When did WWI end with an armistice?", "September 1918", "July 1917", "November 1918", "December 1917", "C"));//2
+        questionBank.add(new Question("What was the 48th State added to the Union", "Hawaii", "Montana", "Idaho", "Arizona", "D"));//3
+        questionBank.add(new Question("What leader led the Russian Revolution?", "Vladimir Lenin", "Joseph Stalin", "Leon Trotsky", "Karl Marx", "A"));//4
+        questionBank.add(new Question("Who was the first Emperor of Rome?", "Julius Caeser", "Romulus", "Nero", "Cicero", "A"));//5
+        questionBank.add(new Question("What was the last Dynasty of China?", "Han", "Qing", "Shang", "Tang", "B"));//6
+        questionBank.add(new Question("At which 1815 battle was Napoleon Bonaparte finally defeated?", "Leipzig", "Borodino", "Waterloo", "Trafalgar", "C"));//7
+        questionBank.add(new Question("Which US founding father wrote the Bill of Rights?", "Alexander Hamilton", "George Washington", "Thomas Jefferson", "James Madison", "D"));//8
+        questionBank.add(new Question("Where did the Wright Brothers have their first successful flight?", "Arlington TX", "Phoenix AZ", "Dayton OH", "Kitty Hark NC", "D"));//9
+        questionBank.add(new Question("What empire invented the fork?", "Holy Roman Empire", "Byzantine Empire", "Han Dynasty", "Mughal Empire", "B"));//10
+        questionBank.add(new Question("What Treaty divided the new world among Portugal and Spain?", "Treaty of the Atlantic", "Treaty of Paris", "Treaty of Tordesillas", "Treaty of Versailles", "C"));
+        questionBank.add(new Question("Who invented the movable-type printing press?", "Johannes Gutenburg", "Xi Minh", "Johannes Kepler", "Agrippa", "A"));
+        questionBank.add(new Question("When did the Korean War end?", "1948", "1961", "1953", "1950", "C"));
+        questionBank.add(new Question("Which US president is known as the first 'common man' in office?", "John Quincy Adams", "Andrew Jackson", "Andrew Johnson", "Zachary Taylor", "B"));
+        questionBank.add(new Question("Which US president helped found the state of Israel?", "Dwight Eisenhower", "Harry Truman", "Jimmy Carter", "Herbert Hoover", "B"));
+        questionBank.add(new Question("When was the Magna Carta signed?", "1195", "1352", "1215", "1440", "C"));
+        questionBank.add(new Question("What island in the Caribbean is still owned by the dutch?", "Dominica", "St. Lucia", "Curacao", "Grenada", "C"));
+        questionBank.add(new Question("Where did the industrial revolution begin?", "United States", "England", "Germany", "India", "B"));
+        questionBank.add(new Question("Where was Saint Patrick born?", "Spain", "Northern France", "Ireland", "Scotland", "D"));
+        questionBank.add(new Question("Which country was the first to adopt chrsitianity as its official religion?", "Armenia", "Ethiopia", "Italy", "Greece", "A"));//20
+        questionBank.add(new Question("What is the largest continuous empire in history?", "Brtish Empire", "Imperial Japanese Empire", "Mongol Empire", "Roman Empire", "C"));
+        questionBank.add(new Question("What is the largest empire by total land area in history (non-continuous)?", "British Empire", "Imperial Japanese Empire", "Mongol Empire", "Roman Empire", "A"));
+        questionBank.add(new Question("What empire was responsible for the construction of the Taj Mahal?", "British Empire", "Delhi Sultanate", "Gupta Empire", "Mughal Empire", "D"));
+        questionBank.add(new Question("When was the Gregorian calender invented?", "499", "1582", "1469", "620", "B"));
+        questionBank.add(new Question("Who invented the steam engine that could power factories?", "Henry Ford", "James Watt", "Karl Benz", "Rudolf Diesel", "B"));
+        questionBank.add(new Question("Who was the first dictator of communist China?", "Xi Xinping", "Tai Lung", "Mao Zedong", "Ho Chi Minh", "C"));
+        questionBank.add(new Question("What year was the US Constitution adopted?", "1776", "1788", "1786", "1791", "B"));
+        questionBank.add(new Question("Who is credited for discovering calculus?", "Leonhard Euler", "Friedrich Gauss", "Albert Einstein", "Isaac Newton", "D"));
+        questionBank.add(new Question("Who invented the first jet engine?", "Frank Whittle", "Ernst Heinkel", "William E. Horton", "Howard Hughes", "A"));
+        questionBank.add(new Question("Who was historically known as the 'Sun King?'", "King George III", "Louis XVI", "Louis XIV", "King Henry VIII", "C"));//30
+        //questionBank.add(new Question("", "", "", "", "", ""));
+
+        //randomly picks 10 unique questions from the bank
+        ArrayList<Question> gameQuestions = new ArrayList<Question>();
+        while (gameQuestions.size() < 10 && questionBank.size() > 0) {
+            int randomIndex = (int) (Math.random() * questionBank.size());
+            gameQuestions.add(questionBank.get(randomIndex));
+            questionBank.remove(randomIndex); //makes sure the same question isn't picked twice
+        }
+
+        int score = 0;
+        int questionNumber = 1;
+
+        System.out.println("TRIVIA BEGIN!");
+        System.out.println("Type A, B, C, or D for each question.\n");
+
+        //loop through the 10 selected questions one at a time
+        int i = 0;
+        while (i < gameQuestions.size()) {
+            Question current = gameQuestions.get(i);
+
+            System.out.println("Question " + questionNumber + ": " + current.getPrompt());
+            System.out.println("  A) " + current.getChoiceA());
+            System.out.println("  B) " + current.getChoiceB());
+            System.out.println("  C) " + current.getChoiceC());
+            System.out.println("  D) " + current.getChoiceD());
+
+            String userAnswer = "";
+            boolean isValid = false;
+
+            //keep asking until the user types A, B, C, or D
+            do {
+                System.out.print("Your answer: ");
+                userAnswer = scanner.nextLine().trim().toUpperCase();
+
+                if (userAnswer.equals("A") || userAnswer.equals("B") || userAnswer.equals("C") || userAnswer.equals("D")) {
+                    isValid = true;
+                } else {
+                    System.out.println("Invalid input. Please select A, B, C, or D.");
+                }
+            } while (!isValid);
+
+            //update the score without revealing it yet
+            if (userAnswer.equals(current.getCorrectAnswer())) {
+                score++;
+            }
+
+            System.out.println(); // Blank line before the next question
+            questionNumber++;
+            i++;
+        }
+
+        // Reveal the final score at the end
+        System.out.println("HISTORY TRIVIA COMPLETE");
+        System.out.println("Your final score: " + score + " out of " + gameQuestions.size());
+    }
+    
+}
+
+class Question {
+    //making all of the inputs strings
+    private String prompt;
+    private String choiceA;
+    private String choiceB;
+    private String choiceC;
+    private String choiceD;
+    private String correctAnswer;
+    //setting up the format for the question/arraylist
+    public Question(String prompt, String choiceA, String choiceB, String choiceC, String choiceD, String correctAnswer) {
+        this.prompt = prompt;
+        this.choiceA = choiceA;
+        this.choiceB = choiceB;
+        this.choiceC = choiceC;
+        this.choiceD = choiceD;
+        this.correctAnswer = correctAnswer.toUpperCase();
+    }
+    //getters
+    public String getPrompt() {
+        return prompt;
+    }
+
+    public String getChoiceA() {
+        return choiceA;
+    }
+
+    public String getChoiceB() {
+        return choiceB;
+    }
+
+    public String getChoiceC() {
+        return choiceC;
+    }
+
+    public String getChoiceD() {
+        return choiceD;
+    }
+
+    public String getCorrectAnswer() {
+        return correctAnswer;
+    }
+}
