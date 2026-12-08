@@ -1,0 +1,100 @@
+package todolist;
+
+/**
+ *
+ * @author jleonhardt2027
+ */
+
+public class ToDoList {
+    public static void main(String[] args) {
+
+        //create Task objects
+        Task task1 = new Task("Finish homework", 2, 3);
+        Task task2 = new Task("Study for test", 1, 2);
+        Task task3 = new Task("Clean room", 3, 1);
+        Task task4 = new Task("Complete project", 1, 3);
+        Task task5 = new Task("Walk dog", 2, 1);
+
+        //put tsaks into an array
+        Task[] tasks = {task1, task2, task3, task4, task5};
+
+        //sort tasks by priority, then complexity
+        for (int i = 0; i < tasks.length - 1; i++) {
+            for (int j = 0; j < tasks.length - 1 - i; j++) {
+
+                if (tasks[j].compareTo(tasks[j + 1]) > 0) {
+                    Task temp = tasks[j];
+                    tasks[j] = tasks[j + 1];
+                    tasks[j + 1] = temp;
+                }
+            }
+        }
+
+        //Display sorted tasks
+        System.out.println("To-Do List (Highest Priority First):\n");
+
+        for (int i = 0; i < tasks.length; i++) {
+            System.out.println(tasks[i]);
+        }
+    }
+}
+
+//priority itnerface
+interface Priority {
+    void setPriority(int priority);
+    int getPriority();
+}
+
+//complexity interface
+interface Complexity {
+    void setComplexity(int complexity);
+    int getComplexity();
+}
+
+//task class
+class Task implements Priority, Complexity, Comparable<Task> {
+
+    private String name;
+    private int priority;
+    private int complexity;
+
+    //constructor
+    public Task(String name, int priority, int complexity) {
+        this.name = name;
+        this.priority = priority;
+        this.complexity = complexity;
+    }
+
+    //priority methods
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    //complexity methods
+    public void setComplexity(int complexity) {
+        this.complexity = complexity;
+    }
+
+    public int getComplexity() {
+        return complexity;
+    }
+
+    //compare priority first, then complexity
+    public int compareTo(Task other) {
+        if (this.priority != other.priority) {
+            return this.priority - other.priority;
+        }
+
+        return this.complexity - other.complexity;
+    }
+
+    //display task information
+    public String toString() {
+        return name + " ; Priority: " + priority
+                + " ; Complexity: " + complexity;
+    }
+}
