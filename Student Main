@@ -1,0 +1,229 @@
+package studentmain;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+/**
+ * 
+ * @author jleonhardt2027
+ */
+public class StudentMain {
+
+    public static void main(String[] args) {
+        Scanner scan = new Scanner(System.in);
+        ArrayList<Student> students = new ArrayList<Student>();
+        boolean running = true;
+
+        System.out.println("    Student Grade Management System");
+
+        while (running) {
+            System.out.println("\nMenu:");
+            System.out.println("1. Add a new student");
+            System.out.println("2. View all students and scores");
+            System.out.println("3. Get a specific student's course score");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option (1-4): ");
+
+            int choice = scan.nextInt();
+            scan.nextLine(); //clear the nweline character
+
+            if (choice == 1) {
+                System.out.print("Enter student's first name: ");
+                String first = scan.nextLine();
+
+                System.out.print("Enter student's last name: ");
+                String last = scan.nextLine();
+
+                //create 3 Course objects
+                Course c1 = new Course("Course 1");
+                Course c2 = new Course("Course 2");
+                Course c3 = new Course("Course 3");
+
+                //create Student object using the overloaded constructor
+                Student newStudent = new Student(first, last, c1, c2, c3);
+
+                // Prompt test score
+                for (int i = 1; i <= 3; i++) {
+                    System.out.print("Enter test score for Course " + i + ": ");
+                    int score = scan.nextInt();
+                    newStudent.setTestScore(i, score);
+                }
+                scan.nextLine(); //clear newline character
+
+                students.add(newStudent);
+                System.out.println("Student added successfully!");
+
+            } else if (choice == 2) {
+                if (students.size() == 0) {
+                    System.out.println("No students have been added yet.");
+                } else {
+                    System.out.println("\n    Student Records ");
+                    for (int i = 0; i < students.size(); i++) {
+                        System.out.println(students.get(i));
+                        System.out.println("");
+                    }
+                }
+
+            } else if (choice == 3) {
+                if (students.size() == 0) {
+                    System.out.println("No students available.");
+                } else {
+                    System.out.println("Select a student:");
+                    for (int i = 0; i < students.size(); i++) {
+                        System.out.println((i + 1) + ". " + students.get(i).getFullName());
+                    }
+                    System.out.print("Enter student number: ");
+                    int studentIndex = scan.nextInt() - 1;
+
+                    if (studentIndex >= 0 && studentIndex < students.size()) {
+                        System.out.print("Enter course number (1, 2, or 3): ");
+                        int courseNum = scan.nextInt();
+                        int score = students.get(studentIndex).getTestScore(courseNum);
+                        if (score != -1) {
+                            System.out.println("Score for Course " + courseNum + ": " + score);
+                        }
+                    } else {
+                        System.out.println("Invalid student selection.");
+                    }
+                    scan.nextLine(); //clear the newline character
+                }
+
+            } else if (choice == 4) {
+                running = false;
+                System.out.println("Goodbye!");
+
+            } else {
+                System.out.println("Invalid choice. Please enter 1-4.");
+            }
+        }
+
+        scan.close();
+    }
+}
+
+//student enrolled in 3 courses
+class Student {
+    private String firstName;
+    private String lastName;
+    private Course course1;
+    private Course course2;
+    private Course course3;
+
+    // defsult constructor
+    public Student() {
+        firstName = "";
+        lastName = "";
+        course1 = new Course("Course 1");
+        course2 = new Course("Course 2");
+        course3 = new Course("Course 3");
+    }
+
+    // overloaded constructor
+    public Student(String first, String last) {
+        firstName = first;
+        lastName = last;
+        course1 = new Course("Course 1");
+        course2 = new Course("Course 2");
+        course3 = new Course("Course 3");
+    }
+
+    // overloaded constructor
+    public Student(String first, String last, Course c1, Course c2, Course c3) {
+        firstName = first;
+        lastName = last;
+        course1 = c1;
+        course2 = c2;
+        course3 = c3;
+    }
+
+    //setting test scores for a particular course
+    public void setTestScore(int courseNumber, int score) {
+        if (courseNumber == 1) {
+            course1.setTestScore(score);
+        } else if (courseNumber == 2) {
+            course2.setTestScore(score);
+        } else if (courseNumber == 3) {
+            course3.setTestScore(score);
+        } else {
+            System.out.println("Invalid course number. Must be 1, 2, or 3.");
+        }
+    }
+
+    //gets the test score for a specific course 
+    public int getTestScore(int courseNumber) {
+        if (courseNumber == 1) {
+            return course1.getTestScore();
+        } else if (courseNumber == 2) {
+            return course2.getTestScore();
+        } else if (courseNumber == 3) {
+            return course3.getTestScore();
+        } else {
+            System.out.println("Invalid course number. Must be 1, 2, or 3.");
+            return -1;
+        }
+    }
+
+    //calculates and returns the average of the 3 courses
+    public double getAverage() {
+        int total = course1.getTestScore() + course2.getTestScore() + course3.getTestScore();
+        return total / 3.0;
+    }
+
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
+    //returning all detials
+    public String toString() {
+        String result = "Student: " + firstName + " " + lastName + "\n";
+        result += "  " + course1.toString() + "\n";
+        result += "  " + course2.toString() + "\n";
+        result += "  " + course3.toString() + "\n";
+        result += "Average Score: " + getAverage();
+        return result;
+    }
+}
+
+//a single coursse
+class Course {
+    private String courseName;
+    private int testScore;
+
+    //default constructor
+    public Course() {
+        courseName = "Unnamed Course";
+        testScore = 0;
+    }
+
+    // overloaded constructor
+    public Course(String name) {
+        courseName = name;
+        testScore = 0;
+    }
+
+    //overloaded constructor
+    public Course(String name, int initialScore) {
+        courseName = name;
+        testScore = initialScore;
+    }
+
+    public void setTestScore(int inScore) {
+        testScore = inScore;
+    }
+
+    public int getTestScore() {
+        return testScore;
+    }
+
+    public String getCourseName() {
+        return courseName;
+    }
+
+    public void setCourseName(String name) {
+        courseName = name;
+    }
+
+    public String toString() {
+        return courseName + " Test Score: " + testScore;
+    }
+}
